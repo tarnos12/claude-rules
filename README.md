@@ -38,6 +38,6 @@ So a live project's root ends up with: `CLAUDE.md`, `AGENT_TEAMS.md`, `GDD.md`,
 ## The habit that ties it together
 
 **Keep the project's status current — update it in the same commit as every
-completed task** (in `PROJECT.md` or a status doc it points to). That one habit
+completed task** (in `HANDOFF.md` at the repo root, linked from `PROJECT.md`). That one habit
 lets any session — a different Claude instance, a cloud agent, or you weeks later
 — resume cold without re-deriving context.
