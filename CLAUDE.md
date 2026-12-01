@@ -179,33 +179,12 @@ Standard **Test Author** (Sonnet) and **QA / Verification** (Opus) apply to game
 
 ## General working rules (apply on every project, team or solo)
 
-- **Git & committing.** Commit after every completed task — one task = one focused, well-described
-  commit; push after committing. Land each completed task as a **PR** and **Claude merges it
-  itself** once tested (squash + delete branch) — don't hand the merge back to the author. Before
-  merging: fetch, check `mergeable`; if it conflicts, rebase it or close it as superseded; afterwards
-  return the local checkout to an up-to-date base branch. If on the default branch and the change is
-  substantial, branch first. `git fetch` and check the base before starting (other sessions may
-  share the repo). **A project's own docs override this** (e.g. "work directly on `master`", or "a
-  dedicated Claude branch, author merges").
-- **Never kill the author's processes.** Never kill by image/process name (`taskkill /IM`,
-  `pkill <name>`, `killall`) — it hits the author's own running copy of the app. Only kill PIDs you
-  spawned (`taskkill /PID <pid> /T /F`). When testing a desktop app, launch it with an isolated
-  profile/user-data dir so it can't touch the author's real data, and check first (read-only) whether
-  the author's copy is running.
-- **Session continuity.** Keep the project's current state in **`HANDOFF.md`** at the repo root
-  (a "next session / start here" pointer + a "last session summary"; `PROJECT.md` links to it) and
-  **update it in the SAME commit as the code change**, so any session (a different Claude instance, a
-  cloud agent, or the author weeks later) can resume cold.
-- **Verify before claiming done.** Actually run the code / exercise the change and check behavior;
-  report failures honestly with real output. Prefer the fastest feedback loop that proves it
-  (headless test over driving the full app). After a change, tell the author **how to see it
-  running**: **end every work summary with a clickable test link** — in a local session the
-  dev-server URL (start the server and confirm it's up first); in a cloud/remote session a deployed
-  URL or a published Artifact (a localhost link the author can't reach is not enough). The project's
-  own docs say which URL/port. Bump any cache-busting version tag on a code change.
-- **Style.** Direct, outcome first. Loop the author in on load-bearing findings and direction
-  changes; don't narrate every step. For a multi-part task, do the whole thing rather than stopping
-  to ask permission for each reversible step.
+The author's general rules (git / PR / merge policy, `HANDOFF.md` continuity, verify + test link,
+safety, style) live in **`.claude/rules/personal-workflow.md`**, which Claude Code auto-loads every
+session. That file is a synced copy of
+[`RULES.md`](https://github.com/tarnos12/claude-rules/blob/master/RULES.md) — the single source of
+truth; never hand-edit the copy. If it's missing from this repo, fetch
+<https://raw.githubusercontent.com/tarnos12/claude-rules/master/RULES.md> and follow it.
 
 ---
 
